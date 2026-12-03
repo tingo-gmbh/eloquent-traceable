@@ -3,18 +3,18 @@
 namespace Tingo\Traceable\Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tingo\Traceable\Tests\Models\User;
 use Tingo\Traceable\Tests\TestCase;
-
 
 class CreateTraceTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * @group default
-     */
-    public function testSuccessfulWithLocale()
+    #[Test]
+    #[Group('default')]
+    public function successfulWithLocale(): void
     {
         $user = User::factory()->create();
         $entity = $this->createTestEntity();
@@ -22,10 +22,9 @@ class CreateTraceTest extends TestCase
         $this->assertSame($trace->creator_name, $user->first_name . ' ' . $user->last_name);
     }
 
-    /**
-     * @group default
-     */
-    public function testModelChangesDescription()
+    #[Test]
+    #[Group('default')]
+    public function modelChangesDescription(): void
     {
         $entity = $this->createTestEntity();
         $this->assertSame('No changes', $entity->getModelChangesDescription());

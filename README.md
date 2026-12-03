@@ -2,6 +2,11 @@
 
 Store traceable log items in your local database using Eloquent.
 
+## Requirements
+
+- PHP ^8.5
+- Laravel ^13.0
+
 ## Install
 
 First install the latest version of our package.
