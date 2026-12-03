@@ -81,3 +81,20 @@ class User extends Model implements Creator
     }
 }
 ```
+### Creating traces
+```php
+$entity->createTrace($user, 'Update', 'Price changed');
+
+// Optionally attach structured data (stored as JSON, returned as array)
+$trace = $entity->createTrace($user, 'Update', 'Price changed', [
+    'price' => ['old' => 25.5, 'new' => 20],
+]);
+
+$trace->data['price']['new']; // 20
+```
+
+### Upgrading
+Version with the `data` column ships an additional migration. Re-publish the migrations and run them:
+```bash
+php artisan vendor:publish --provider="Tingo\Traceable\TraceableServiceProvider" --tag="migrations"
+```

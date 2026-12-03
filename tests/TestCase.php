@@ -37,6 +37,10 @@ class TestCase extends \Orchestra\Testbench\TestCase
         if (is_object($traces)) {
             $traces->up();
         }
+        $tracesData = require __DIR__ . '/../database/migrations/2026_12_03_000000_add_data_to_traces_table.php';
+        if (is_object($tracesData)) {
+            $tracesData->up();
+        }
         $entities = require __DIR__ . '/../database/migrations/2023_01_09_080000_create_entities_table.php';
         if (is_object($entities)) {
             $entities->up();

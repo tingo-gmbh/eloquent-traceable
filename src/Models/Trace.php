@@ -17,7 +17,20 @@ class Trace extends Model
         'description',
         'creator_email',
         'creator_name',
+        'data',
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'data' => 'array',
+        ];
+    }
 
     /**
      * Get the owning traceable model.

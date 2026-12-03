@@ -32,7 +32,8 @@ class TraceableServiceProvider extends ServiceProvider
 
             // Publish migrations
             $this->publishes([
-                __DIR__ . '/../database/migrations/2023_01_09_080439_create_traces_table.php' => database_path('migrations/2023_01_09_080439_create_traces_table.php')
+                __DIR__ . '/../database/migrations/2023_01_09_080439_create_traces_table.php' => database_path('migrations/2023_01_09_080439_create_traces_table.php'),
+                __DIR__ . '/../database/migrations/2026_12_03_000000_add_data_to_traces_table.php' => database_path('migrations/2026_12_03_000000_add_data_to_traces_table.php'),
             ], 'migrations');
         }
     }

@@ -26,15 +26,17 @@ trait Traceable
      * @param Creator $creator
      * @param string $title
      * @param string $description
+     * @param array<array-key, mixed>|null $data
      * @return Model
      */
-    public function createTrace(Creator $creator, string $title, string $description): Model
+    public function createTrace(Creator $creator, string $title, string $description, ?array $data = null): Model
     {
         return $this->traces()->create([
             'title' => $title,
             'description' => $description,
             'creator_email' => $creator->getCreatorEmail(),
             'creator_name' => $creator->getCreatorName(),
+            'data' => $data,
         ]);
     }
 

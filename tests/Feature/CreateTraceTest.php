@@ -24,6 +24,32 @@ class CreateTraceTest extends TestCase
 
     #[Test]
     #[Group('default')]
+    public function withData(): void
+    {
+        $user = User::factory()->create();
+        $entity = $this->createTestEntity();
+        $data = ['price' => ['old' => 25.5, 'new' => 20], 'tags' => ['a', 'b']];
+
+        $trace = $entity->createTrace($user, 'Update', 'Price changed', $data);
+
+        $this->assertSame($data, $trace->fresh()->data);
+        $this->assertJson($trace->getRawOriginal('data'));
+    }
+
+    #[Test]
+    #[Group('default')]
+    public function withoutData(): void
+    {
+        $user = User::factory()->create();
+        $entity = $this->createTestEntity();
+
+        $trace = $entity->createTrace($user, 'Creation', 'Created');
+
+        $this->assertNull($trace->fresh()->data);
+    }
+
+    #[Test]
+    #[Group('default')]
     public function modelChangesDescription(): void
     {
         $entity = $this->createTestEntity();
