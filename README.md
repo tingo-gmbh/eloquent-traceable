@@ -94,10 +94,11 @@ $trace->data['price']['new']; // 20
 ```
 
 ### Upgrading
-Fresh installs get the full schema in a single migration. If you installed before v1.1.1, publish the upgrade migrations and run them:
-```bash
-php artisan vendor:publish --provider="Tingo\Traceable\TraceableServiceProvider" --tag="migrations-upgrade"
-php artisan migrate
+The package ships a single migration with the full schema. If your `traces` table was created by an earlier version, add the missing parts in a migration of your own:
+```php
+Schema::table('traces', function (Blueprint $table) {
+    $table->json('data')->nullable();                       // added in v1.1.0
+    $table->index(['traceable_type', 'traceable_id']);      // added in v1.1.1
+});
 ```
-
-They add the `data` column (v1.1.0) and the index on `traceable_type` / `traceable_id` (v1.1.1), and skip whatever your `traces` table already has.
+Leave out the `data` line if you already ran the v1.1.0 migration.
