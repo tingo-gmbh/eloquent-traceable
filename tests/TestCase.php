@@ -33,7 +33,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
      */
     protected function getEnvironmentSetUp($app): void
     {
-        $traces = require __DIR__ . '/../database/migrations/2023_01_09_080439_create_traces_table.php';
+        $traces = require __DIR__ . '/../database/migrations/2026_12_07_000000_create_traces_table.php';
         if (is_object($traces)) {
             $traces->up();
         }
