@@ -23,6 +23,9 @@ return new class extends Migration {
             $table->string('description', 255);
             $table->string('creator_email', 100);
             $table->string('creator_name', 100);
+            $table->json('data')->nullable();
+
+            $table->index(['traceable_type', 'traceable_id']);
         });
     }
 

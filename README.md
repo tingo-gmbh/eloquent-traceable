@@ -94,7 +94,10 @@ $trace->data['price']['new']; // 20
 ```
 
 ### Upgrading
-Version with the `data` column ships an additional migration. Re-publish the migrations and run them:
+Fresh installs get the full schema in a single migration. If you installed before v1.1.1, publish the upgrade migrations and run them:
 ```bash
-php artisan vendor:publish --provider="Tingo\Traceable\TraceableServiceProvider" --tag="migrations"
+php artisan vendor:publish --provider="Tingo\Traceable\TraceableServiceProvider" --tag="migrations-upgrade"
+php artisan migrate
 ```
+
+They add the `data` column (v1.1.0) and the index on `traceable_type` / `traceable_id` (v1.1.1), and skip whatever your `traces` table already has.

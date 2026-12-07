@@ -12,6 +12,10 @@ return new class extends Migration {
      */
     public function up(): void
     {
+        if (Schema::hasColumn('traces', 'data')) {
+            return;
+        }
+
         Schema::table('traces', function (Blueprint $table) {
             $table->json('data')->nullable()->after('creator_name');
         });
